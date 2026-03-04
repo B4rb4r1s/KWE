@@ -1,0 +1,25 @@
+# Evaluation Framework Dependencies
+
+# Core
+numpy>=1.20
+pymorphy3>=1.0
+
+# Baseline extractors
+scikit-learn>=1.0
+rake-nltk>=1.0.6
+yake>=0.4.8
+
+# Optional: TextRank backends (install one)
+# gensim>=4.0  # TextRank via gensim (deprecated in newer versions)
+# summa>=1.2   # Alternative TextRank
+
+# Embeddings
+gensim>=4.0  # For FastText/Word2Vec
+sentence-transformers>=2.2  # Optional, for better semantic matching
+
+# Report generation
+matplotlib>=3.5
+plotly>=5.0
+
+# Russian NLP
+razdel>=0.5  # Sentence splitting
