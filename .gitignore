@@ -16,9 +16,17 @@ logs
 PHASE*
 QUICK*
 
+/app.py
 *.db
 *.rar
 *.tar.*
 *.gz
 
-G*
+G*.*
+
+
+DepTree-figures
+templates
+DepTree.py
+DepTree-stanza.ipynb
+dependency_tree_custom.png

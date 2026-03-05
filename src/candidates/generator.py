@@ -19,8 +19,8 @@ ALLOWED_DEP_RELS = {
     'fixed',     # fixed multiword
     'appos',     # apposition
     
-    'conj',      # conjunction
-    'cc',        # coordinating conjunction
+    # 'conj',      # conjunction
+    # 'cc',        # coordinating conjunction
 }
 
 
