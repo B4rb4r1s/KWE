@@ -8,8 +8,8 @@ import json
 import os
 
 # API endpoint
-# API_URL = os.getenv("API_URL", "http://keyword-extractor:8000")
-API_URL = os.getenv("API_URL", "http://localhost:8000")
+# API_URL = os.getenv("API_URL", "http://keyword-extractor:8008")
+API_URL = os.getenv("API_URL", "http://localhost:8008")
 
 
 def check_api_health():
@@ -88,14 +88,52 @@ def main():
             help="Minimum score to keep candidate"
         )
 
-        st.divider()
+        # st.divider()
 
         # Advanced options
-        with st.expander("Advanced Options"):
-            use_textrank = st.checkbox("Use TextRank", value=True)
-            use_c_value = st.checkbox("Use C-value", value=True)
-            use_dependency = st.checkbox("Use Dependency Parsing", value=True)
-            use_semantic_merging = st.checkbox("Use Semantic Merging", value=True)
+        # with st.expander("Advanced Options"):
+        use_c_value = st.checkbox("Use C-value", value=True)
+        use_dependency = st.checkbox("Use Dependency Parsing", value=True)
+        if use_dependency:
+            dep_max_depth = st.slider(
+                "Dependency depth",
+                min_value=1,
+                max_value=10,
+                value=6,
+                step=1,
+                help="Max depth for dependency traversal"
+            )
+
+        use_semantic_merging = st.checkbox("Use Semantic Merging", value=True)
+        if use_semantic_merging:
+            semantic_merge_threshold = st.slider(
+                "Semantic merge threshold",
+                min_value=0.0,
+                max_value=1.0,
+                value=0.95,
+                step=0.05,
+                help="Cosine similarity threshold for merging"
+            )
+
+        use_textrank = st.checkbox("Use TextRank", value=True)
+        if use_textrank:
+            textrank_window_size = st.slider(
+                "Window size",
+                min_value=1,
+                max_value=10,
+                value=5,
+                step=1,
+                help="TextRank co-occurrence window"
+            )
+            textrank_damping = st.slider(
+                "Damping factor",
+                min_value=0.00,
+                max_value=1.00,
+                value=0.85,
+                step=0.05,
+                help="TextRank damping factor"
+            )
+        use_ml_ranker = st.checkbox("Use ML ranker", value=False)
 
     # Main content - Two columns
     col1, col2 = st.columns([1, 1])
@@ -150,10 +188,16 @@ def main():
                 # Build config overrides
                 config_overrides = {
                     "score_threshold": score_threshold,
+                    "semantic_merge_threshold": semantic_merge_threshold,
                     "use_textrank": use_textrank,
                     "use_c_value": use_c_value,
                     "use_dependency_parsing": use_dependency,
                     "use_semantic_merging": use_semantic_merging,
+                    "use_ml_ranker": use_ml_ranker,
+
+                    "dep_max_depth": dep_max_depth,
+                    "textrank_window_size": textrank_window_size,
+                    "textrank_damping": textrank_damping,
                 }
 
                 result = extract_keywords(input_text, top_k, config_overrides)
