@@ -10,7 +10,7 @@ logs
 /corpus
 /data
 /documents
-/models/*
+/MODELS/*
 /results
 
 PHASE*

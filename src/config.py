@@ -48,13 +48,13 @@ class ExtractionConfig(BaseModel):
     # Phase 3: Advanced features
     ## Semantic merging
     use_semantic_merging: bool = Field(default=True, description="Use semantic merging with embeddings")
-    embedding_model_path: Optional[str] = Field(default='./models/cc.ru.300.bin', description="Path to FastText model")
+    embedding_model_path: Optional[str] = Field(default='./MODELS/cc.ru.300.bin', description="Path to FastText model")
     semantic_merge_threshold: float = Field(default=0.95, description="Cosine similarity threshold for merging")
     ## ML ranker
     use_ml_ranker: bool = Field(default=True, description="Use ML-based ranking")
-    ml_model_path: Optional[str] = Field(default='./models/ml_ranker.pkl', description="Path to trained ML model")
+    ml_model_path: Optional[str] = Field(default='./MODELS/ml_ranker.pkl', description="Path to trained ML model")
     ## Corpus stats
-    corpus_stats_path: Optional[str] = Field(default='./models/corpus_stats.json', description="Path to corpus statistics")
+    corpus_stats_path: Optional[str] = Field(default='./MODELS/corpus_stats.json', description="Path to corpus statistics")
     
     # Stopwords
     stopwords: list[str] = Field(default_factory=lambda: [
@@ -85,7 +85,7 @@ class ExtractionConfig(BaseModel):
 
 class Settings(BaseSettings):
     """Application settings"""
-    model_dir: str = "./models"
+    model_dir: str = "./MODELS"
     log_level: str = "INFO"
     api_host: str = "0.0.0.0"
     api_port: int = 8000

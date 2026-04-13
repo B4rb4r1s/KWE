@@ -102,7 +102,7 @@ python -m src.cli extract -i example.txt -o results.json --top-k 10
 # Через uvicorn
 uvicorn src.app:app --host 0.0.0.0 --port 8000
 # затем
-streamlit run app.py --server.port 8501
+streamlit run GUI/app.py --server.port 8501
 
 # Или через Docker
 docker-compose up

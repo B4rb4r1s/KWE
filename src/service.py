@@ -47,7 +47,7 @@ class KeywordExtractionService:
         
         # Phase 2 components
         if config.use_dependency_parsing:
-            self.parser = DependencyParser(model_dir='./models/stanza')
+            self.parser = DependencyParser(model_dir='./MODELS/stanza')
             logger.info("Dependency Parser is loaded.")
         else:
             logger.warning("Dependency Parser is not required.")
